@@ -51,7 +51,7 @@ JSLinkDeserializeTest >> testDeserializeNull [
 JSLinkDeserializeTest >> testDeserializeProxy [
 	| proxy |
 	proxy := self deserialize: '{"__jsclass__":"MyClass","__registryid__":"abcde12345"}'.
-	self assert: proxy javaScriptClass equals: #MyClass.
+	self assert: proxy javaScriptClass equals: 'MyClass'.
 	self assert: proxy application equals: self deserializer application.
 	self assert: proxy javaScriptVariable equals: 'abcde12345' asJSGI
 ]
@@ -62,7 +62,7 @@ JSLinkDeserializeTest >> testDeserializeProxyInArray [
 	arr := self deserialize: '[{"__jsclass__":"MyClass","__registryid__":"abcde12345"}]'.
 	self assert: arr size equals: 1.
 	proxy := arr first.
-	self assert: proxy javaScriptClass equals: #MyClass.
+	self assert: proxy javaScriptClass equals: 'MyClass'.
 	self assert: proxy application equals: self deserializer application.
 	self assert: proxy javaScriptVariable equals: 'abcde12345' asJSGI
 ]

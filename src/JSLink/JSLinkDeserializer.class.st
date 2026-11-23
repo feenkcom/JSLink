@@ -14,8 +14,8 @@ JSLinkDeserializer class >> deserialize: anObject [
 JSLinkDeserializer >> buildProxyFor: rawObject [
 	| proxy |
 	proxy :=  JSLinkProxyObject 
-					javaScriptClass: (rawObject at: #__jsclass__)
-					var: (rawObject at: #__registryid__) asJSGI
+					javaScriptClass: (rawObject at: '__jsclass__')
+					var: (rawObject at: '__registryid__') asJSGI
 					application: self application.
 	self executionHandler registerObject: proxy.
 	^ proxy
